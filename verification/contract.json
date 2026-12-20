@@ -1,0 +1,8 @@
+{
+  "scope": "非对称线性系统 Arnoldi-GMRES 广义极小残差迭代求解器，利用 Givens 旋转最小化 Hessenberg 残差。",
+  "domain": "阶数 0..5、可解与奇异/步数受限矩阵共 24 组状态。",
+  "mutant": [
+    "    if n < 1 || n > 5 || max_iter < 1 || tol <= 0.0 {",
+    "    if n < 1 || n >= 5 || max_iter < 1 || tol <= 0.0 {"
+  ]
+}
