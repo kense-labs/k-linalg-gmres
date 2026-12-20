@@ -2,7 +2,7 @@ namespace linalg_gmres;
 
 import std;
 import math;
-import .internal.core;
+import .internal.linalg_gmres_core;
 
 struct GmresResult {
     ok:       bool   = false,
@@ -28,7 +28,7 @@ fn minimize_residual(a: const f64[:], b: const f64[:], n: i64, max_iter: i64, to
     }
     let m = if max_iter < n { max_iter } else { n };
     var out = GmresResult { .. };
-    let beta = core::norm2(b, n);
+    let beta = linalg_gmres_core::norm2(b, n);
     if beta <= tol {
         out.ok = true;
         out.residual = beta;
@@ -57,7 +57,7 @@ fn minimize_residual(a: const f64[:], b: const f64[:], n: i64, max_iter: i64, to
             h[i * 6 + j] = dot;
             for r in 0..n { w[r] -= dot * v[i * n + r]; }
         }
-        let wn = core::norm2(w[..], n);
+        let wn = linalg_gmres_core::norm2(w[..], n);
         h[(j + 1) * 6 + j] = wn;
         if wn > 1.0e-13 {
             for r in 0..n { v[(j + 1) * n + r] = w[r] / wn; }

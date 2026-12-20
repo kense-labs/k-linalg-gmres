@@ -1,6 +1,6 @@
 package {
     name = "linalg_gmres"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K1612 K 广义残差迭代 (科学计算与智能 / 线性代数)"
