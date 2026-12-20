@@ -95,9 +95,6 @@ fn minimize_residual(a: const f64[:], b: const f64[:], n: i64, max_iter: i64, to
     while i >= 0 {
         var s = g[i];
         for j in (i + 1)..k_used { s -= h[i * 6 + j] * y[j]; }
-        if abs(h[i * 6 + i]) < 1.0e-14 {
-            return GmresResult { ok: false, rc: 3, .. };
-        }
         y[i] = s / h[i * 6 + i];
         i -= 1;
     }
